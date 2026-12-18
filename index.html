@@ -5,194 +5,173 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CayAI</title>
+
   <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
-:root {
-  --chat--color-primary: #9333ea;
-  --chat--color-primary-shade-50: #7e22ce;
-  --chat--color-primary-shade-100: #6b21a8;
-  --chat--color-secondary: #9333ea;
-  --chat--color-secondary-shade-50: #7e22ce;
 
-  --chat--color-white: #ffffff;
-  --chat--color-light: #211533;
-  --chat--color-light-shade-50: #302044;
-  --chat--color-light-shade-100: #3b2852;
-  --chat--color-medium: #c4b5d8;
-  --chat--color-dark: #ffffff;
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 
-  --chat--spacing: 1rem;
-  --chat--border-radius: 14px;
-  --chat--font-family: Arial, sans-serif;
+  <style>
+    :root {
+      --chat--color-primary: #9333ea;
+      --chat--color-primary-shade-50: #7e22ce;
+      --chat--color-primary-shade-100: #6b21a8;
+      --chat--color-secondary: #9333ea;
+      --chat--color-secondary-shade-50: #7e22ce;
 
-  --chat--header--background: #211333;
-  --chat--header--color: #ffffff;
-  --chat--header--padding: 24px;
+      --chat--color-white: #ffffff;
+      --chat--color-light: #211533;
+      --chat--color-light-shade-50: #302044;
+      --chat--color-light-shade-100: #3b2852;
+      --chat--color-medium: #c4b5d8;
+      --chat--color-dark: #ffffff;
 
-  --chat--body--background: transparent;
-  --chat--message--bot--background: #302044;
-  --chat--message--bot--color: #ffffff;
-  --chat--message--user--background: #7136c9;
-  --chat--message--user--color: #ffffff;
+      --chat--spacing: 1rem;
+      --chat--border-radius: 14px;
+      --chat--font-family: 'Luckiest Guy', cursive;
 
-  --chat--input--background: #211533;
-  --chat--input--text-color: #ffffff;
-  --chat--input--border: 1px solid #7040a0;
-  --chat--input--border-active: 1px solid #a855f7;
-  --chat--input--send--button--background: #7136c9;
-  --chat--input--send--button--color: #ffffff;
+      --chat--header--background: #211333;
+      --chat--header--color: #ffffff;
+      --chat--header--padding: 24px;
 
-  --chat--footer--background: #211533;
-  --chat--footer--color: #ffffff;
-}
+      --chat--body--background: transparent;
 
-/* Geen witte randen */
-* {
-  box-sizing: border-box;
-}
+      --chat--message--bot--background: #302044;
+      --chat--message--bot--color: #ffffff;
+      --chat--message--user--background: #7136c9;
+      --chat--message--user--color: #ffffff;
 
-html,
-body {
-  width: 100%;
-  height: 100%;
-  min-height: 100%;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden;
-  background: #171025 !important;
-}
+      --chat--input--background: #211533;
+      --chat--input--text-color: #ffffff;
+      --chat--input--border: 1px solid #7040a0;
+      --chat--input--border-active: 1px solid #a855f7;
+      --chat--input--send--button--background: #7136c9;
+      --chat--input--send--button--color: #ffffff;
 
-body {
-  position: relative;
-  font-family: Arial, sans-serif;
-}
+      --chat--footer--background: #211533;
+      --chat--footer--color: #ffffff;
+    }
 
-/* Bewegende achtergrond */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    #10091d,
-    #321451,
-    #151b40,
-    #7e22ce,
-    #10091d
-  );
-  background-size: 400% 400%;
-  animation: cayaiMove 10s ease infinite;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-@keyframes cayaiMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden;
+      background: #171025 !important;
+      font-family: 'Luckiest Guy', cursive !important;
+    }
 
-/* Chat over de achtergrond */
-#n8n-chat {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 1;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
+    body {
+      position: relative;
+    }
 
-/* Achtergronden van de chat transparant maken */
-#n8n-chat,
-#n8n-chat .chat-layout,
-#n8n-chat .chat-body {
-  background-color: transparent !important;
-}
+    /* Bewegende paarse achtergrond */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        #10091d,
+        #321451,
+        #151b40,
+        #7e22ce,
+        #10091d
+      );
+      background-size: 400% 400%;
+      animation: cayaiMove 10s ease infinite;
+    }
 
-/* CayAI-naam */
-body::after {
-  content: "✨ CayAI";
-  position: fixed;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10002;
-  color: #e9d5ff;
-  font-size: 20px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  text-shadow: 0 0 15px #a855f7;
-  pointer-events: none;
-}
-  
-html,
-body,
-#n8n-chat,
-#n8n-chat > *,
-#n8n-chat .chat-layout,
-#n8n-chat .chat-body,
-#n8n-chat .chat-header,
-#n8n-chat .chat-footer {
-  margin: 0 !important;
-  border: none !important;
-  outline: none !important;
-}
+    @keyframes cayaiMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-html,
-body,
-#n8n-chat {
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 100% !important;
-}
+    /* Volledig scherm */
+    #n8n-chat {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 1;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
 
-#n8n-chat {
-  position: fixed !important;
-  inset: 0 !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-}
+    /* Luckiest Guy op alle chatonderdelen */
+    #n8n-chat,
+    #n8n-chat * {
+      font-family: 'Luckiest Guy', cursive !important;
+    }
 
-body {
-  padding: 0 !important;
-  overflow: hidden !important;
-}
-  /* Hele onderste chatbalk */
-#n8n-chat .chat-inputs,
-#n8n-chat .chat-input,
-#n8n-chat .chat-footer,
-#n8n-chat form {
-  background: #211533 !important;
-  border: none !important;
-  box-shadow: none !important;
-}
+    /* Transparante chatachtergrond */
+    #n8n-chat .chat-layout,
+    #n8n-chat .chat-body {
+      background-color: transparent !important;
+    }
 
-/* Achtergrond rondom de send-knop */
-#n8n-chat .chat-inputs button,
-#n8n-chat .chat-input button,
-#n8n-chat form button {
-  background-color: #7136c9 !important;
-  color: #ffffff !important;
-  border: none !important;
-  box-shadow: none !important;
-}
+    /* CayAI-naam */
+    body::after {
+      content: "✨ CayAI";
+      position: fixed;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10002;
+      color: #e9d5ff;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px #a855f7;
+      pointer-events: none;
+      font-family: 'Luckiest Guy', cursive !important;
+    }
 
-/* Verwijder witte vlakken rond knoppen */
-#n8n-chat button::before,
-#n8n-chat button::after {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-</style>
+    /* Onderste chatbalk */
+    #n8n-chat .chat-inputs,
+    #n8n-chat .chat-input,
+    #n8n-chat .chat-footer,
+    #n8n-chat form {
+      background: #211533 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Verzendknop */
+    #n8n-chat .chat-inputs button,
+    #n8n-chat .chat-input button,
+    #n8n-chat form button {
+      background-color: #7136c9 !important;
+      color: #ffffff !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Tekstvelden */
+    #n8n-chat textarea,
+    #n8n-chat input {
+      background: #211533 !important;
+      color: #ffffff !important;
+      font-family: 'Luckiest Guy', cursive !important;
+    }
+  </style>
 </head>
-<body>
-  <h1>✨ CayAI</h1>
-  <p style="text-align:center">Jouw eigen AI-assistent</p>
 
+<body>
   <div id="n8n-chat"></div>
 
   <script type="module">
@@ -200,7 +179,7 @@ body {
       'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
     createChat({
-      webhookUrl: 'https://measure-gig-wrapping-inquiries.trycloudflare.com/webhook/3937a095-3628-4b7f-9e3c-593219977e0c/chat',
+      webhookUrl: 'VUL_HIER_JE_BESTAANDE_WEBHOOK_URL_IN',
       mode: 'fullscreen',
       showWelcomeScreen: false
     });
