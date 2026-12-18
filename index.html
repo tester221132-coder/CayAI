@@ -179,12 +179,14 @@
       'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
     createChat({
-      webhookUrl: 'VUL_HIER_JE_BESTAANDE_WEBHOOK_URL_IN',
-      mode: 'fullscreen',
-      showWelcomeScreen: true,
-initialMessages: [
-  'Hey! 👋 Welkom bij CayAI! Waarmee kan ik je helpen?'
-]
+  webhookUrl: 'JE_BESTAANDE_WEBHOOK_URL',
+  mode: 'fullscreen',
+  showWelcomeScreen: false,
+  initialMessages: [
+    'Hey! 👋 Welkom bij CayAI!',
+    'Ik ben jouw persoonlijke AI-assistent. Wat kan ik voor je doen?'
+  ]
+});
     });
   </script>
 </body>
