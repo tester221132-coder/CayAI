@@ -58,6 +58,30 @@ index.html
     }
   </style>
 </head>
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+<div id="n8n-chat"></div>
+
+<script type="module">
+  import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+  createChat({
+    webhookUrl: 'https://measure-gig-wrapping-inquiries.trycloudflare.com',
+    mode: 'fullscreen',
+    showWelcomeScreen: false,
+    initialMessages: [
+      'Hoi! Ik ben CayAI.',
+      'Wat wil je weten?'
+    ],
+    i18n: {
+      en: {
+        title: 'CayAI',
+        subtitle: 'Jouw eigen AI-assistent',
+        inputPlaceholder: 'Typ je bericht...'
+      }
+    }
+  });
+</script>
 <body>
   <div class="chat">
     <h1>✨ CayAI</h1>
