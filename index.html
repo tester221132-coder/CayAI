@@ -127,6 +127,39 @@ body::after {
   text-shadow: 0 0 15px #a855f7;
   pointer-events: none;
 }
+  
+html,
+body,
+#n8n-chat,
+#n8n-chat > *,
+#n8n-chat .chat-layout,
+#n8n-chat .chat-body,
+#n8n-chat .chat-header,
+#n8n-chat .chat-footer {
+  margin: 0 !important;
+  border: none !important;
+  outline: none !important;
+}
+
+html,
+body,
+#n8n-chat {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 100% !important;
+}
+
+#n8n-chat {
+  position: fixed !important;
+  inset: 0 !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+
+body {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
 </style>
 </head>
 <body>
