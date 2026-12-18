@@ -8,79 +8,33 @@
   <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
   <style>
  :root {
-  --chat--color-primary: #8b5cf6;
-  --chat--color-primary-shade-50: #7c3aed;
-  --chat--color-primary-shade-100: #6d28d9;
-  --chat--color-secondary: #6366f1;
-  --chat--color-white: #ffffff;
-  --chat--color-light: #20243a;
-  --chat--color-light-shade-50: #292e47;
-  --chat--color-light-shade-100: #343a55;
-  --chat--color-medium: #a5a9c5;
-  --chat--color-dark: #f8fafc;
-  --chat--message--user--background: #7045d8;
-  --chat--message--bot--background: #252a40;
-  --chat--window--background: #15192b;
-  --chat--window--border: 1px solid #34304f;
-  --chat--border-radius: 16px;
+  --chat--window--width: 100%;
+  --chat--window--height: 100vh;
+  --chat--window--border-radius: 0;
+  --chat--window--bottom: 0;
+  --chat--window--right: 0;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-body {
+html, body {
   margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: white;
-  background:
-    radial-gradient(ellipse at top left, #34205d 0%, transparent 45%),
-    radial-gradient(ellipse at bottom right, #172b58 0%, transparent 45%),
-    #0b1020;
-}
-
-h1 {
-  text-align: center;
-  padding-top: 25px;
-  margin-bottom: 8px;
-  font-size: 42px;
-  letter-spacing: 2px;
-  color: #c4a7ff;
-  text-shadow: 0 0 25px #8b5cf6;
-}
-
-p {
-  text-align: center;
-  color: #b8b8d5;
-  font-size: 16px;
-  margin-bottom: 25px;
-}
-
-#n8n-chat {
-  height: 78vh;
-  min-height: 450px;
-  max-width: 900px;
-  margin: 20px auto;
-  border-radius: 20px;
+  padding: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  box-shadow: 0 0 45px #7045d833;
 }
 
-@media (max-width: 600px) {
-  h1 {
-    font-size: 34px;
-  }
+h1, p {
+  display: none;
+}
+
 #n8n-chat {
   position: fixed;
   inset: 0;
-  width: 100%;
+  width: 100vw;
   height: 100vh;
   max-width: none;
   margin: 0;
-  border-radius: 0;
-  overflow: hidden;
-  box-shadow: none;
+  padding: 0;
 }
 
   </style>
