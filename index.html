@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CayAI</title>
   <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
-<style>
+<style>  
 :root {
   --chat--color-primary: #9333ea;
   --chat--color-primary-shade-50: #7e22ce;
@@ -28,10 +28,8 @@
   --chat--header--background: #211333;
   --chat--header--color: #ffffff;
   --chat--header--padding: 24px;
-  --chat--heading--font-size: 2em;
 
   --chat--body--background: transparent;
-
   --chat--message--bot--background: #302044;
   --chat--message--bot--color: #ffffff;
   --chat--message--user--background: #7136c9;
@@ -48,6 +46,7 @@
   --chat--footer--color: #ffffff;
 }
 
+/* Geen witte randen */
 * {
   box-sizing: border-box;
 }
@@ -57,59 +56,60 @@ body {
   width: 100%;
   height: 100%;
   min-height: 100%;
-  margin: 0;
-  padding: 0;
+  margin: 0 !important;
+  padding: 0 !important;
   overflow: hidden;
-  font-family: Arial, sans-serif;
+  background: #171025 !important;
 }
 
 body {
   position: relative;
-  background: #171025;
+  font-family: Arial, sans-serif;
 }
 
-/* Bewegende paarse achtergrond */
+/* Bewegende achtergrond */
 body::before {
   content: "";
   position: fixed;
-  inset: -50%;
-  z-index: -1;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
   background: linear-gradient(
-    -45deg,
+    135deg,
     #10091d,
     #321451,
     #151b40,
-    #451b62,
+    #7e22ce,
     #10091d
   );
   background-size: 400% 400%;
-  animation: cayaiBackground 12s ease infinite;
+  animation: cayaiMove 10s ease infinite;
 }
 
-@keyframes cayaiBackground {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+@keyframes cayaiMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-/* Volledig scherm */
+/* Chat over de achtergrond */
 #n8n-chat {
   position: fixed !important;
   inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  height: 100dvh !important;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
   max-width: none !important;
   max-height: none !important;
   margin: 0 !important;
   padding: 0 !important;
+}
+
+/* Achtergronden van de chat transparant maken */
+#n8n-chat,
+#n8n-chat .chat-layout,
+#n8n-chat .chat-body {
+  background-color: transparent !important;
 }
 
 /* CayAI-naam */
@@ -119,7 +119,7 @@ body::after {
   top: 8px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 10001;
+  z-index: 10002;
   color: #e9d5ff;
   font-size: 20px;
   font-weight: bold;
